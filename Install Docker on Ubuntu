@@ -1,0 +1,109 @@
+# Install Docker on Ubuntu (20.04+)
+
+This guide follows the steps demonstrated in the tutorial and walks you through installing Docker and verifying that it works correctly.
+
+---
+
+## Prerequisites
+
+- Ubuntu 20.04 or newer  
+- Access to the terminal  
+- A user account with administrator (sudo) privileges  
+
+---
+
+## Step 1: Update the package list
+
+Refresh the package index to ensure Ubuntu has the latest software information.
+
+```bash
+sudo apt update
+```
+
+## Step 2: Install prerequisite packages
+
+These packages allow secure downloads and certificate verification.
+
+```bash
+sudo apt install -y ca-certificates curl gnupg lsb-release
+```
+
+## Step 3: Create the keyrings directory
+
+This directory stores trusted repository keys.
+
+```bash
+sudo install -m 0755 -d /etc/apt/keyrings
+```
+
+## Step 4: Add Docker's official GPG key
+
+This key verifies that Docker packages are authentic.
+
+```bash
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | \
+sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+```
+
+## Step 5: Set correct permissions for the key
+
+Allow the system to read the key file.
+
+```bash
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+```
+
+## Step 6: Add Docker's official repository
+
+This tells Ubuntu where to download Docker packages from.
+
+```bash
+echo \
+"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
+https://download.docker.com/linux/ubuntu \
+$(lsb_release -cs) stable" | \
+sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+```
+
+## Step 7: Update the package list again
+
+This pulls in Docker packages from the newly added repository.
+
+```bash
+sudo apt update
+```
+
+## Step 8: Install Docker Engine and tools
+
+Installs Docker, the command-line interface, container runtime, and useful plugins.
+
+```bash
+sudo apt install -y docker-ce docker-ce-cli containerd.io \
+docker-buildx-plugin docker-compose-plugin
+```
+
+## Step 9: Add your user to the Docker group
+
+This allows you to run Docker commands without sudo.
+
+```bash
+sudo usermod -aG docker $USER
+```
+
+**Note:** Log out and log back in after running this command.
+
+## Step 10: Verify the installation
+
+Run the test container to confirm Docker is installed correctly.
+
+```bash
+docker run hello-world
+```
+
+If successful, you'll see a message confirming Docker pulled the image and ran the container.
+
+---
+
+## Result
+
+Docker is now installed, verified, and ready to use on your Ubuntu system.
